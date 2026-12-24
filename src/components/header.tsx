@@ -83,6 +83,7 @@ export function Header() {
                 Product <ChevronDown size={15} />
               </button>
               <div className="dropdown" hidden={!expanded} id="products">
+                <Link href="/app">Local workspace</Link>
                 {steps.map(({ title, id, icon: Icon }) => (
                   <Link key={id} href={"/workflow#" + id}>
                     <Icon size={18} />

@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Header } from "@/components/header";
-import { Brand } from "@/components/shared";
+import { Frame } from "@/components/frame";
 import "./globals.css";
 export const metadata: Metadata = {
   title: {
@@ -18,23 +16,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <a href="#main" className="skip">
           Skip to content
         </a>
-        <Header />
-        <main id="main" tabIndex={-1}>
-          {children}
-        </main>
-        <footer>
-          <div className="wrap">
-            <Brand />
-            <nav aria-label="Footer">
-              <Link href="/workflow">Workflow</Link>
-              <Link href="/about">About</Link>
-              <Link href="/security">Security</Link>
-              <Link href="/privacy">Privacy</Link>
-              <Link href="/pilot">Private pilot</Link>
-            </nav>
-            <small>© Crenel Private Limited</small>
-          </div>
-        </footer>
+        <Frame>{children}</Frame>{" "}
       </body>
     </html>
   );

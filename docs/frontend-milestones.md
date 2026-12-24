@@ -1,6 +1,6 @@
 # Vakil Setu frontend delivery plan
 
-Milestone 1 is implemented with cross-browser verification pending. Milestones 2 and 3 are planned. This checklist covers the frontend portion of the [product blueprint](vakil-setu-blueprint.md). Each milestone includes its own testing and regression checks for earlier work.
+Milestones 1 and 2 are implemented with cross-browser verification pending. Milestone 3 is planned. This checklist covers the frontend portion of the [product blueprint](vakil-setu-blueprint.md). Each milestone includes its own testing and regression checks for earlier work.
 
 ## 1. Design system and public website
 
@@ -15,12 +15,14 @@ Milestone 1 is implemented with cross-browser verification pending. Milestones 2
 
 ## 2. Lawyer workspace and case files
 
-- [ ] Build the dashboard, matter list, search and filters, matter creation form, overview, activity history, team settings and access controls. Define typed data contracts for these screens.
-- [ ] Add the client checklist, document library, version selector and local PDF reader. Allow page navigation, zoom and selection by page or rectangle on scans.
-- [ ] Distinguish disconnected, loading, confirmed empty, populated, denied, failed and stale views. Never infer an empty case list from a failed request.
-- [ ] Support a clearly labelled local session with authorized public or redacted files only. Hold edits in memory and warn before discarding. No seeded matters, simulated saves or local authorization bypass.
+- [x] Build the dashboard, matter list, search and filters, matter creation form, overview, activity history, team settings and access controls. Define typed data contracts for these screens.
+- [x] Add the client checklist, document library, version selector and local PDF reader. Allow page navigation, zoom and selection by page or rectangle on scans.
+- [x] Distinguish disconnected, loading, confirmed empty, populated, denied, failed and stale views. Never infer an empty case list from a failed request.
+- [x] Support a clearly labelled local session with authorized public or redacted files only. Hold edits in memory and warn before discarding. No seeded matters, simulated saves or local authorization bypass.
 
 **Acceptance walkthrough** — Open an authorized multipage PDF, navigate to a chosen page, zoom and select a region. Resize to phone width without losing the page. Reject unreadable files with a recovery action. Verify that document content never enters network requests, logs or persistent browser storage.
+
+**Verification record** — Clean install, lint, type check, production build and all 16 Chromium tests passed. The reader was exercised with the founder deck and separately with a PDF of the public workflow. Tests covered unreadable files, zoom, touch-sized layout, area selection, version separation, browser storage, request monitoring and reload warnings. See [desktop](design/workspace-desktop.jpg) and [mobile](design/workspace-mobile.jpg). Firefox and WebKit downloads were blocked. Session-only role descriptions do not enforce permissions.
 
 ## 3. Evidence, hearing preparation and frontend handoff
 

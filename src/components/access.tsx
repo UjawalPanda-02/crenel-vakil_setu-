@@ -44,6 +44,9 @@ export function Access({ screen }: { screen: keyof typeof screens }) {
         </button>
         {screen === "login" ? (
           <>
+            <Link className="textlink" href="/app">
+              Explore the local workspace
+            </Link>
             <Link className="textlink" href="/invitation">
               Have an invitation?
             </Link>

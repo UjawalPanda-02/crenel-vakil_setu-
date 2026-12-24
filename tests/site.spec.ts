@@ -11,6 +11,7 @@ const pages = [
   "/sign-in",
   "/invitation",
   "/mfa",
+  "/app",
 ];
 async function openNav(page: Page) {
   const toggle = page.getByRole("button", { name: "Open menu" });
@@ -59,6 +60,18 @@ for (const width of [360, 768, 1440]) {
           )) {
           const [path, hash] = href.split("#");
           expect(pages).toContain(path || url);
+          if (url === "/app" && hash) {
+            expect([
+              "main",
+              "dashboard",
+              "matters",
+              "documents",
+              "checklist",
+              "team",
+              "settings",
+            ]).toContain(hash);
+            continue;
+          }
           if (hash && path === "/workflow") anchors.add(hash);
           else if (hash) await expect(page.locator("#" + hash)).toHaveCount(1);
         }

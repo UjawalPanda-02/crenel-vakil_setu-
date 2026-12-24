@@ -26,3 +26,16 @@ npm test
 Playwright starts the production server on port 3123. Use `npm run start` after building to serve the site manually on port 3000. On a restricted machine with system Chromium, run the Chromium subset using `CHROMIUM_PATH=/usr/bin/chromium npm test -- --project=chromium`. The GitHub Actions workflow runs all three browser projects. ESLint 9 is retained for compatibility with the React, import and accessibility plugins in the Next.js preset. Revisit this when their peer ranges support ESLint 10.
 
 See the [product blueprint](docs/vakil-setu-blueprint.md) and [milestones](docs/frontend-milestones.md).
+
+## Local case workspace
+
+Open `/app` directly or choose **Product → Local workspace**. This is an isolated, temporary workspace. It cannot read any firm account. Use only public or redacted documents you have permission to open. Do not use live case information.
+
+1. Choose **New matter** and enter the matter name. Court, stage, next hearing and notes are optional. Dates sort as local calendar days.
+2. Use **Checklist** to track requested documents. The dashboard reflects actual entries and outstanding requests. Select a calendar date to narrow the hearing list.
+3. Under **Documents**, select an unlocked PDF up to 50 MB. Open a page, zoom, use **Mark page** or choose **Select area** and drag over a scan. Add a second version and switch versions to review the original marks.
+4. Changes live in memory. Browser navigation inside the workspace uses hash fragments and random identifiers. Reloading or closing the tab discards the session. Some mobile browsers suppress exit warnings. **Settings → Clear local session** clears all records after confirmation.
+
+Team role descriptions are informational. Invitations, account management, access enforcement, permanent storage, OCR and cloud sync require later integrations. Page images are rendered locally without a searchable or screen-reader text layer. The file illustration is AI-generated.
+
+The build and development scripts copy PDF.js assets from the locked npm package into the ignored `public/pdfjs` folder. No external PDF service is used. Workspace tests use a multipage print of the public workflow by default. To verify an authorized multipage PDF instead, set `PUBLIC_PDF` to its absolute path only when running the tests. Keep source documents outside the repository. Browser tracing is disabled for workspace tests.

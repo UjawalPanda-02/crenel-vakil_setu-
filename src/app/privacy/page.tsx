@@ -21,7 +21,7 @@ export default function Privacy() {
         ],
         [
           "Client information",
-          "Keep names, case numbers, documents and privileged details out of the public forms. The site has no document intake or legal advice service.",
+          "Keep names, case numbers, documents and privileged details out of the public forms. The local workspace reads authorized public or redacted PDFs in memory. Nothing is uploaded. Reloading discards your workspace.",
         ],
         [
           "Before enrolment",

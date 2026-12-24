@@ -9,7 +9,7 @@ export default function Security() {
     <Information
       label="Security"
       title="Confidentiality starts with access."
-      summary="This public site accepts no case files. These are the controls we plan to verify before inviting firms to work with client material."
+      summary="The local workspace opens public or redacted PDFs in your browser. It has no file upload service. These are the controls we plan to verify before inviting firms to work with client material."
       items={[
         [
           "Matter permissions",
