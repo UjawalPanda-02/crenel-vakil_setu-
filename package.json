@@ -10,7 +10,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "playwright test",
     "predev": "node scripts/pdf-assets.mjs",
-    "prebuild": "node scripts/pdf-assets.mjs"
+    "prebuild": "node scripts/pdf-assets.mjs",
+    "test:backend": "node scripts/test-backend.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
@@ -18,14 +19,18 @@
     "@fontsource-variable/source-serif-4": "^5.3.2",
     "lucide-react": "^1.96.0",
     "next": "^16.5.3",
+    "openid-client": "^6.9.1",
     "pdfjs-dist": "^6.5.438",
+    "pg": "^8.23.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
     "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",

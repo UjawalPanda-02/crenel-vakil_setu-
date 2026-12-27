@@ -4,7 +4,8 @@ import Link from "next/link";
 import { Header } from "@/components/header";
 import { Brand } from "@/components/shared";
 export function Frame({ children }: { children: React.ReactNode }) {
-  if (usePathname() === "/app")
+  const path = usePathname();
+  if (path === "/app" || path === "/firm")
     return (
       <main id="main" tabIndex={-1}>
         {children}
