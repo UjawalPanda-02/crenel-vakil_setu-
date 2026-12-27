@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-The default route is `/`. The public walkthrough is available from the hero and at `/workflow`. Other routes include `/about`, `/security`, `/privacy` and `/pilot`. No credentials or environment variables are required. The pilot form only validates in the browser. The `/sign-in`, `/invitation` and `/mfa` screens have disabled inputs pending identity integration. Do not enter client information.
+The default route is `/`. The public walkthrough is available from the hero and at `/workflow`. Other routes include `/about`, `/security`, `/privacy` and `/pilot`. No credentials or environment variables are required. The pilot form only validates in the browser. Sign-in is disabled without server configuration. Invitation redemption remains disabled and MFA takes place at the identity provider. Do not enter client information.
 
 ## Verification
 
@@ -46,4 +46,4 @@ Open a matter and use **Chronology** to record an attributed fact and select an 
 
 In **Hearings**, add a paragraph from the chronology or research library, or write it directly. Select its source to check the original version. **Return to text** goes back to the draft. Capture a revision for local comments. A captured revision is read-only and carries no approval. Recording the outcome closes the hearing, keeps the old brief and starts a new one. All of this stays in the current tab.
 
-The [API handoff](docs/contracts/frontend-api.md) describes the proposed backend operations, permissions and errors. None of the endpoints or review decisions are live.
+The [API handoff](docs/contracts/frontend-api.md) describes the proposed backend operations, permissions and errors. See the [firm register setup](docs/backend.md) for the implemented authentication and matter routes. Review decisions are still disconnected.

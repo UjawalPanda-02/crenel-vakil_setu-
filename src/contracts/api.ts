@@ -52,7 +52,10 @@ type Review = {
   decision: "requested" | "returned" | "approved";
   note: string;
 };
-type MatterSummary = Details & { documentCount: number; pendingCount: number };
+type MatterSummary = Details & {
+  documentCount?: number;
+  pendingCount?: number;
+};
 type Session = { firmId: Id; userId: Id; admin: boolean };
 type Challenge = { challengeId: Id; expiresAt: string };
 export type ApiError = {
@@ -86,10 +89,10 @@ export type Api = Collection<"checklist", Item> &
       { receiptId: Id },
       "public"
     >;
-    "POST /auth/start": Endpoint<{ email: string }, Challenge, "public">;
-    "POST /auth/verify": Endpoint<
-      { challengeId: Id; proof: string },
-      Session,
+    "POST /auth/start": Endpoint<void, void, "public">;
+    "GET /auth/callback": Endpoint<
+      { code: string; state: string },
+      void,
       "challenge"
     >;
     "POST /auth/invitations": Endpoint<{ token: string }, Challenge, "invitee">;

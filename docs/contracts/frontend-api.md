@@ -1,6 +1,6 @@
 # Frontend integration contract
 
-The proposed [TypeScript contract](../../src/contracts/api.ts) defines each HTTP method, route, input, success payload and minimum access. No endpoint has been connected. Local records must never be uploaded in the background when authentication becomes available. Opening a live account should start a different session.
+The proposed [TypeScript contract](../../src/contracts/api.ts) defines each HTTP method, route, input, success payload and minimum access. The [firm register](../backend.md) implements sign-in, sessions and core matter routes. Other operations remain planned. Local records must never be uploaded in the background when authentication becomes available. Opening a live account should start a different session.
 
 ## Shared rules
 
