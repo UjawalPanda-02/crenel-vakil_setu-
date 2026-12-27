@@ -1,6 +1,6 @@
 # Vakil Setu frontend delivery plan
 
-Milestones 1 and 2 are implemented with cross-browser verification pending. Milestone 3 is planned. This checklist covers the frontend portion of the [product blueprint](vakil-setu-blueprint.md). Each milestone includes its own testing and regression checks for earlier work.
+All three frontend milestones are implemented. Cross-browser verification is still pending. This checklist covers the frontend portion of the [product blueprint](vakil-setu-blueprint.md). Each milestone includes its own testing and regression checks for earlier work.
 
 ## 1. Design system and public website
 
@@ -26,12 +26,16 @@ Milestones 1 and 2 are implemented with cross-browser verification pending. Mile
 
 ## 3. Evidence, hearing preparation and frontend handoff
 
-- [ ] Build manual chronology, disputed facts, missing evidence, assigned follow-ups, research notes and authority citations. Keep uncertain dates and competing accounts visible.
-- [ ] Add brief editing, source links, split-screen review, mobile source return, revision history, reviewer comments, approval controls, hearing outcomes and next dates.
-- [ ] Complete API contracts and document every pending server operation, error response and permission requirement. Disable remote actions until connected. Never generate legal results or mark reviews complete locally.
+- [x] Build manual chronology, disputed facts, missing evidence, assigned follow-ups, research notes and authority citations. Keep uncertain dates and competing accounts visible.
+- [x] Add brief editing, source links, split-screen review, mobile source return, revision history, reviewer comments, approval controls, hearing outcomes and next dates.
+- [x] Complete API contracts and document every pending server operation, error response and permission requirement. Disable remote actions until connected. Never generate legal results or mark reviews complete locally.
 - [ ] Run the entire regression suite and record browser versions, screen sizes, build results, accessibility findings and unresolved dependencies.
 
 **Acceptance walkthrough** — Write a fact, link it to a real PDF page and open it from the brief. Return to the same paragraph with focus, scroll and unsaved text intact. Check that replacing a document cannot silently move the citation to another version. Verify an unavailable source blocks approval.
+
+**Verification record** — A locked install, strict TypeScript, zero-warning lint and the production build passed. Chromium 156 passed all 19 Playwright tests. The suite includes 360, 768 and 1440 px layouts, keyboard checks, automated accessibility scans, Telugu content, 200% CSS zoom, multiple matters and an authorized multipage PDF. The split viewer returned to the edited paragraph at each width with scroll, text and focus intact. Replacing and removing documents, reopening revisions and carrying an outcome into the calendar were exercised. The dashboard loads without fetching the PDF engine.
+
+**Still open** — Firefox and WebKit binaries are unavailable in this environment. Playwright's download host returned HTTP 403. CI includes both engines. Verify with assistive technologies before release. The [backend handoff](contracts/frontend-api.md) covers permissions, review decisions and storage. No remote mutation or identity service is enabled.
 
 ## Completion rules for every milestone
 

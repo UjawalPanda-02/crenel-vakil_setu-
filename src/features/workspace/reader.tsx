@@ -145,13 +145,15 @@ function Sheet({
 export function Reader({
   version,
   updateMarks,
+  initialPage = 1,
 }: {
   version: Version;
-  updateMarks: (marks: Mark[]) => void;
+  initialPage?: number;
+  updateMarks?: (marks: Mark[]) => void;
 }) {
   const [pdf, setPdf] = useState<PDFDocumentProxy>();
   const [failure, setFailure] = useState(false);
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(initialPage);
   const [zoom, setZoom] = useState(100);
   const [drawing, setDrawing] = useState(false);
   const { file, marks, pages } = version;
@@ -176,7 +178,7 @@ export function Reader({
     };
   }, [file]);
   function mark(bounds?: Bounds) {
-    updateMarks([...marks, { id: id(), page, bounds }]);
+    updateMarks?.([...marks, { id: id(), page, bounds }]);
     setDrawing(false);
   }
   if (failure)
@@ -244,17 +246,22 @@ export function Reader({
             <Plus size={16} />
           </button>
         </div>
-        <button
-          onClick={() => mark()}
-          disabled={marks.some((m) => m.page === page && !m.bounds)}
-        >
-          <BookmarkPlus size={17} />
-          Mark page
-        </button>
-        <button aria-pressed={drawing} onClick={() => setDrawing(!drawing)}>
-          <Scan size={17} />
-          Select area
-        </button>
+        {updateMarks && (
+          <>
+            {" "}
+            <button
+              onClick={() => mark()}
+              disabled={marks.some((m) => m.page === page && !m.bounds)}
+            >
+              <BookmarkPlus size={17} />
+              Mark page
+            </button>
+            <button aria-pressed={drawing} onClick={() => setDrawing(!drawing)}>
+              <Scan size={17} />
+              Select area
+            </button>
+          </>
+        )}
       </div>
       {drawing && (
         <p className="ws-notice" role="status">
@@ -271,26 +278,28 @@ export function Reader({
         drawing={drawing}
         mark={mark}
       />
-      <div className="ws-pad">
-        <strong>Selections · {marks.length}</strong>
-        <div className="ws-chips">
-          {marks.map((m, i) => (
-            <div key={m.id}>
-              <button onClick={() => setPage(m.page)}>
-                {m.bounds ? "Area" : "Page"} {i + 1} · p. {m.page}
-              </button>
-              <button
-                aria-label={"Remove selection " + (i + 1)}
-                onClick={() =>
-                  updateMarks(marks.filter((item) => item.id !== m.id))
-                }
-              >
-                <X size={15} />
-              </button>
-            </div>
-          ))}
+      {updateMarks && (
+        <div className="ws-pad">
+          <strong>Selections · {marks.length}</strong>
+          <div className="ws-chips">
+            {marks.map((m, i) => (
+              <div key={m.id}>
+                <button onClick={() => setPage(m.page)}>
+                  {m.bounds ? "Area" : "Page"} {i + 1} · p. {m.page}
+                </button>
+                <button
+                  aria-label={"Remove selection " + (i + 1)}
+                  onClick={() =>
+                    updateMarks(marks.filter((item) => item.id !== m.id))
+                  }
+                >
+                  <X size={15} />
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }

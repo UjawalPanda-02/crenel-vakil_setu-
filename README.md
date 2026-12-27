@@ -39,3 +39,11 @@ Open `/app` directly or choose **Product → Local workspace**. This is an isola
 Team role descriptions are informational. Invitations, account management, access enforcement, permanent storage, OCR and cloud sync require later integrations. Page images are rendered locally without a searchable or screen-reader text layer. The file illustration is AI-generated.
 
 The build and development scripts copy PDF.js assets from the locked npm package into the ignored `public/pdfjs` folder. No external PDF service is used. Workspace tests use a multipage print of the public workflow by default. To verify an authorized multipage PDF instead, set `PUBLIC_PDF` to its absolute path only when running the tests. Keep source documents outside the repository. Browser tracing is disabled for workspace tests.
+
+## Preparing for a hearing
+
+Open a matter and use **Chronology** to record an attributed fact and select an exact PDF page or a marked area. **Evidence** tracks conflicting statements, missing records and follow-ups. **Research** holds authorities and notes supplied by the advocate.
+
+In **Hearings**, add a paragraph from the chronology or research library, or write it directly. Select its source to check the original version. **Return to text** goes back to the draft. Capture a revision for local comments. A captured revision is read-only and carries no approval. Recording the outcome closes the hearing, keeps the old brief and starts a new one. All of this stays in the current tab.
+
+The [API handoff](docs/contracts/frontend-api.md) describes the proposed backend operations, permissions and errors. None of the endpoints or review decisions are live.

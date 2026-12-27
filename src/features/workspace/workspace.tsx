@@ -16,6 +16,7 @@ import {
   X,
   PenLine,
 } from "lucide-react";
+import { initialPreparation } from "../preparation/model";
 import dynamic from "next/dynamic";
 import { Activity, Checklist, MatterList, MatterForm } from "./matters";
 import { Documents } from "./documents";
@@ -36,7 +37,19 @@ const nav = [
   { key: "team", label: "Team & access", icon: Users },
   { key: "settings", label: "Settings", icon: Settings2 },
 ];
-const tabs = ["Overview", "Documents", "Checklist", "Activity"];
+const preparationTabs = ["Chronology", "Evidence", "Research", "Hearings"];
+const tabs = [
+  "Overview",
+  "Documents",
+  "Checklist",
+  ...preparationTabs,
+  "Activity",
+];
+const Preparation = dynamic(
+  () =>
+    import("../preparation/preparation").then((module) => module.Preparation),
+  { loading: () => <p role="status">Opening matter…</p> },
+);
 
 export function Workspace() {
   const [matters, setMatters] = useState<Matter[]>([]);
@@ -85,7 +98,9 @@ export function Workspace() {
     const event = { text, time: Date.now() };
     setMatters((list) =>
       list.map((m) =>
-        m.id !== target ? m : { ...update(m), events: [event, ...m.events] },
+        m.id !== target
+          ? m
+          : { ...update(m), events: text ? [event, ...m.events] : m.events },
       ),
     );
   };
@@ -225,6 +240,13 @@ export function Workspace() {
                 <Documents key={matter.id} matters={[matter]} change={change} />
               ) : tab === "checklist" ? (
                 <Checklist matters={[matter]} change={change} />
+              ) : preparationTabs.some((name) => name.toLowerCase() === tab) ? (
+                <Preparation
+                  key={matter.id + tab}
+                  tab={tab}
+                  matter={matter}
+                  change={change}
+                />
               ) : tab === "activity" ? (
                 <Activity matters={[matter]} />
               ) : (
@@ -284,6 +306,7 @@ export function Workspace() {
                 ...data,
                 id: id(),
                 documents: [],
+                prep: initialPreparation(),
                 items: [],
                 events: [{ text: "Matter created", time: Date.now() }],
               };
