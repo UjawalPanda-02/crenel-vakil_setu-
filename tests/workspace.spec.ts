@@ -170,8 +170,14 @@ test("PDF navigation, area selection, version isolation, privacy and discard", a
   await open.click();
   await expect(page.getByText("Selections · 0")).toBeVisible();
   await page.getByLabel("Document version").selectOption({ index: 0 });
-  await page.getByText("Area 1 · p. 2").click();
+  const area = page.getByRole("button", { name: "Area 1 · p. 2", exact: true });
+  await expect(area).toBeVisible();
+  const viewer = page.getByRole("region", { name: "PDF page viewer" });
+  const height = await viewer.evaluate((node) => node.clientHeight);
+  await area.click();
+  await expect(page.getByLabel("Page number")).toHaveValue("2");
   await expect(canvas).toBeVisible();
+  expect(await viewer.evaluate((node) => node.clientHeight)).toBe(height);
   await expect(page.locator(".ws-highlight")).toHaveCount(1);
   await expect(page.getByText("Selections · 2")).toBeVisible();
   await nav(page, "Dashboard");
