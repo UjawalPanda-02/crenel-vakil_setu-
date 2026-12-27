@@ -200,11 +200,33 @@ test("reflow at 200% zoom", async ({ page }) => {
       document.documentElement.style.zoom = "2";
     });
     await page.evaluate(() => document.fonts.ready);
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-      path,
-    ).toBe(true);
+    const sizes = await page.evaluate(() => {
+      const root = document.documentElement;
+      // Measure both the layout viewport and the document in the same units.
+      const width = root.clientWidth;
+      const content = root.scrollWidth;
+      const visual = document.body.getBoundingClientRect().width;
+      const overflow = Array.from(document.querySelectorAll("body *"))
+        .filter((node) => node.getBoundingClientRect().right > visual + 1)
+        .slice(0, 5)
+        .map((node) => [
+          node.tagName,
+          node.className,
+          Math.round(node.getBoundingClientRect().right),
+        ]);
+      window.scrollTo({ left: root.scrollWidth, behavior: "instant" });
+      return {
+        width,
+        content,
+        visual,
+        innerWidth,
+        offset: window.scrollX,
+        overflow,
+      };
+    });
+    expect
+      .soft(sizes.content, path + " " + JSON.stringify(sizes))
+      .toBeLessThanOrEqual(sizes.width);
+    expect.soft(sizes.offset, path + " horizontal scroll").toBe(0);
   }
 });
