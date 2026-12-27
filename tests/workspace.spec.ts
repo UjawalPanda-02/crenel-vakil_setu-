@@ -194,3 +194,221 @@ test("PDF navigation, area selection, version isolation, privacy and discard", a
   await reload;
   await expect(page.getByText("Your first matter")).toBeVisible();
 });
+
+test("source to hearing, immutable revisions, replacement and source loss", async ({
+  page,
+  baseURL,
+}) => {
+  const pdf = await publicPdf(baseURL!);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.name));
+  page.on("console", (msg) => {
+    if (msg.type() === "error" || msg.text().includes("private-marker"))
+      errors.push(msg.type());
+  });
+  page.on("request", (r) => {
+    if (
+      r.method() !== "GET" ||
+      r.url().includes("private-marker") ||
+      r.postData()
+    )
+      errors.push("unexpected request");
+  });
+  const tab = (text: string) =>
+    page.locator(".ws-tabs").getByText(text, { exact: true }).click();
+  const button = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  const dialog = page.getByRole("dialog");
+  const upload = async (name: string) => {
+    await dialog
+      .locator("input[type=file]")
+      .setInputFiles({ name, mimeType: "application/pdf", buffer: pdf });
+    await button("Open PDF").click();
+    await expect(page.locator("canvas")).toBeVisible();
+  };
+  await create(page);
+  await tab("Documents");
+  await button("Add document").click();
+  await upload("private-marker.pdf");
+  await button("Next page").click();
+  await button("Mark page").click();
+  await tab("Chronology");
+  await button("Add event").click();
+  await dialog.getByLabel("Whose account").fill("Advocate");
+  await dialog.getByLabel("Fact or allegation").fill("Original account");
+  await dialog.getByLabel("PDF version").selectOption({ index: 1 });
+  await dialog.getByLabel("Saved selection").selectOption({ index: 1 });
+  await dialog.getByLabel("Bundle label").fill("A");
+  await button("Apply event").click();
+  await expect(page.getByText("Uncertain dates")).toBeVisible();
+  await tab("Hearings");
+  await page.getByLabel("Relief sought").fill("Draft relief");
+  await button("Add paragraph").click();
+  await dialog.getByLabel("From chronology").selectOption({ index: 1 });
+  await button("Insert paragraph").click();
+  const text = page.getByLabel("Paragraph 1", { exact: true });
+  await expect(text).toHaveValue("Original account");
+  await expect(
+    page.getByText("Account by Advocate · Date uncertain"),
+  ).toBeVisible();
+  await button("Capture revision").click();
+  await page.getByLabel("Comment", { exact: true }).fill("Check the page");
+  await button("Add note").click();
+  await expect(page.getByText("Check the page")).toBeVisible();
+  await button("Back to draft").click();
+  const draft = "Uncommitted edits\n".repeat(14);
+  await text.fill(draft);
+  const citation = page.getByRole("button", {
+    name: /private-marker.pdf · v1 · p. 2/,
+  });
+  for (const width of [1440, 768, 360]) {
+    await page.setViewportSize({ width, height: 850 });
+    await text.evaluate((el) => {
+      el.scrollIntoView({ block: "center" });
+      el.scrollTop = 30;
+    });
+    const before = await text.evaluate((el) => [scrollY, el.scrollTop]);
+    await citation.click();
+    await expect(dialog.getByRole("img", { name: "PDF page 2" })).toBeVisible();
+    await expect(dialog.getByText(draft.trim())).toBeVisible();
+    await noOverflow(page);
+    if (width === 360) await accessible(page);
+    await button("Return to text").click();
+    await expect(text).toBeFocused();
+    await expect(text).toHaveValue(draft);
+    expect(await text.evaluate((el) => [scrollY, el.scrollTop])).toEqual(
+      before,
+    );
+  }
+  await page.getByRole("button", { name: /Revision 1/ }).click();
+  await expect(page.getByText("Original account")).toBeVisible();
+  await expect(page.getByText("Check the page")).toBeVisible();
+  await button("Back to draft").click();
+  await tab("Documents");
+  await page.getByText("private-marker.pdf", { exact: true }).click();
+  await button("Add version").click();
+  await upload("replacement.pdf");
+  await tab("Hearings");
+  await expect(text).toHaveValue(draft);
+  await expect(page.getByText("Newer version available")).toBeVisible();
+  await citation.click();
+  await expect(dialog.getByRole("img", { name: "PDF page 2" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(text).toBeFocused();
+  await tab("Documents");
+  await page.getByText("replacement.pdf", { exact: true }).click();
+  page.once("dialog", (d) => d.accept());
+  await button("Remove document").click();
+  await tab("Hearings");
+  await expect(page.getByText(/A cited source is unavailable/)).toBeVisible();
+  await expect(button("Approve")).toBeDisabled();
+  await button("Record outcome").click();
+  await dialog.getByLabel("Outcome and directions").fill("Court directions");
+  await dialog.getByLabel("Next hearing date").fill("2027-05-04");
+  await dialog.getByRole("checkbox").check();
+  await dialog.getByLabel("Follow-up", { exact: true }).fill("Collect order");
+  await dialog.getByLabel("Responsible person").fill("Advocate");
+  await button("Close hearing").click();
+  await expect(page.getByText("Court directions")).toBeVisible();
+  await button("Open current hearing").click();
+  await expect(page.getByLabel("Relief sought")).toHaveValue("");
+  await tab("Evidence");
+  await expect(page.getByText("Collect order")).toBeVisible();
+  await tab("Overview");
+  await expect(page.getByText(/4 May 2027/)).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("disputes, follow-ups, research and manually cited arguments", async ({
+  page,
+  baseURL,
+}) => {
+  const pdf = await publicPdf(baseURL!);
+  const tab = (text: string) =>
+    page.locator(".ws-tabs").getByText(text, { exact: true }).click();
+  const button = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  const dialog = page.getByRole("dialog");
+  await create(page);
+  await tab("Documents");
+  await button("Add document").click();
+  await dialog.locator("input[type=file]").setInputFiles({
+    name: "source.pdf",
+    mimeType: "application/pdf",
+    buffer: pdf,
+  });
+  await button("Open PDF").click();
+  await expect(page.locator("canvas")).toBeVisible();
+  await tab("Evidence");
+  await button("Add issue").click();
+  await dialog.getByLabel("Issue type").selectOption("dispute");
+  await dialog.getByLabel("Open question").fill("Which record is complete?");
+  await dialog.getByLabel("First account").fill("First statement");
+  await dialog.getByLabel("Competing account").fill("Second statement");
+  for (const select of await dialog.getByLabel("PDF version").all())
+    await select.selectOption({ index: 1 });
+  await dialog.getByLabel("PDF page").last().fill("2");
+  await dialog.getByLabel("Follow-up").fill("Check document");
+  await dialog.getByLabel("Responsible person").fill("Advocate");
+  await button("Apply issue").click();
+  await expect(page.getByText("First statement")).toBeVisible();
+  await expect(page.getByText("Second statement")).toBeVisible();
+  await page.getByLabel("Check document").check();
+  await expect(page.getByText("Completed · Advocate")).toBeVisible();
+  await tab("Research");
+  await button("Add authority").click();
+  await dialog.getByLabel("Authority name").fill("Constitution of India");
+  await dialog.getByLabel("Citation").fill("Part III");
+  await dialog.getByLabel("Pinpoint reference").fill("Article 14");
+  await dialog.getByLabel("Research notes").fill("Review equality before law");
+  await button("Apply authority").click();
+  await page.getByLabel("Search research").fill("article 14");
+  await expect(page.getByText("Review equality before law")).toBeVisible();
+  await tab("Hearings");
+  await button("Add paragraph").click();
+  await dialog.getByLabel("Paragraph type").selectOption("Argument");
+  await dialog.getByLabel("From research").selectOption({ index: 1 });
+  await button("Insert paragraph").click();
+  await expect(page.getByLabel("Paragraph 1")).toHaveValue(
+    "Review equality before law",
+  );
+  await expect(
+    page.getByText(/Constitution of India · Part III · Article 14/),
+  ).toBeVisible();
+  await accessible(page);
+});
+
+test("gaps and drafts stay scoped to the selected matter", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await create(page);
+  const dialog = page.getByRole("dialog");
+  const button = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  const tab = (name: string) =>
+    page.locator(".ws-tabs").getByText(name, { exact: true }).click();
+  await tab("Evidence");
+  await button("Add issue").click();
+  await dialog.getByLabel("Open question").fill("Is the order available?");
+  await dialog.getByLabel("Follow-up").fill("Request the order");
+  await dialog.getByLabel("Responsible person").fill("Associate");
+  await button("Apply issue").click();
+  await expect(page.getByText("Missing evidence")).toBeVisible();
+  await noOverflow(page);
+  await tab("Hearings");
+  await button("Add paragraph").click();
+  await dialog.getByLabel("Paragraph text").fill("Unverified statement");
+  await button("Insert paragraph").click();
+  await expect(page.getByText("Link a source to each fact.")).toBeVisible();
+  await expect(button("Approve")).toBeDisabled();
+  await noOverflow(page);
+  await nav(page, "Matters");
+  await button("New matter").click();
+  await dialog.getByLabel("Matter name").fill("Second matter");
+  await dialog.getByText("Create matter").click();
+  await expect(page.locator("h1")).toHaveText("Second matter");
+  await tab("Evidence");
+  await expect(page.getByText("No evidence issues recorded.")).toBeVisible();
+  await tab("Hearings");
+  await expect(page.getByLabel("Paragraph 1")).toHaveCount(0);
+  await expect(page.getByText("Add a paragraph.")).toBeVisible();
+});

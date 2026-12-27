@@ -195,8 +195,10 @@ footer .wrap {
   justify-content: space-between;
 }
 .bar {
-  height: 88px;
-  gap: clamp(30px, 9cqw, 165px);
+  min-height: 88px;
+  padding-block: 12px;
+  flex-wrap: wrap;
+  gap: 8px clamp(30px, 9cqw, 165px);
 }
 .brand {
   gap: 9px;
@@ -213,7 +215,9 @@ nav {
   font-weight: 540;
 }
 header nav {
-  flex: 1;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 8px 20px;
   justify-content: space-between;
 }
 .navlinks {
@@ -631,7 +635,7 @@ select {
     --gutter: 4cqw;
   }
   .bar {
-    gap: 5cqw;
+    column-gap: 5cqw;
   }
   .principles .wrap > div {
     gap: 12px;
@@ -653,13 +657,14 @@ select {
 }
 @container (max-width:960px) {
   .bar {
-    height: 76px;
+    min-height: 76px;
   }
   .hamburger {
     display: flex;
   }
   header nav {
     display: none;
+    flex-wrap: nowrap;
     position: absolute;
     top: 100%;
     left: 0;
@@ -742,7 +747,7 @@ select {
     --gutter: 6cqw;
   }
   .bar {
-    height: 68px;
+    min-height: 68px;
   }
   .brand {
     font-size: 26px;

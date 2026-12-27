@@ -11,6 +11,7 @@ export type Details = {
   notes: string;
 };
 export type Matter = Details & {
+  prep: import("../preparation/model").Preparation;
   id: string;
   items: Item[];
   documents: DocumentEntry[];

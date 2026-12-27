@@ -1,0 +1,341 @@
+.workspace .ws-tabs {
+  gap: 4px 22px;
+  row-gap: 1px;
+}
+.workspace .prep {
+  container-type: inline-size;
+}
+.prep h2,
+.prep-actions,
+.prep-link,
+.prep-authority,
+.prep-prompt,
+.prep-tag {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.prep h2 svg,
+.prep-authority svg,
+.prep-prompt svg {
+  color: var(--teal);
+}
+.prep h3 {
+  font:
+    600 18px/1.4 DM,
+    Telugu,
+    sans-serif;
+  letter-spacing: -0.02em;
+  margin: 10px 0;
+}
+.prep .ws-row,
+.prep-actions,
+.prep-link {
+  flex-wrap: wrap;
+}
+.prep .ws-row > *,
+.prep-layout .button {
+  max-width: 100%;
+}
+.prep-heading {
+  padding-block: 4px;
+}
+.prep-heading h2 {
+  font: 500 28px/1.18 var(--serif);
+  letter-spacing: -0.04em;
+}
+.prep-heading p,
+.prep h2 + p {
+  margin-top: 8px;
+}
+.prep-heading select {
+  width: auto;
+  margin: 0;
+}
+.prep .ws-stack {
+  gap: 18px;
+}
+.prep .ws-card {
+  box-shadow: 0 2px 8px #152b2305;
+}
+.prep-timeline {
+  border-left: 2px solid #c9d9d2;
+  margin: 6px 0 0 9px;
+  padding-left: 26px;
+}
+.prep-timeline article {
+  position: relative;
+  overflow: visible;
+  margin-bottom: 18px;
+}
+.prep-timeline article::before {
+  content: "";
+  position: absolute;
+  top: 38px;
+  left: -35px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #186f61;
+  border: 2px solid #f6f7f4;
+  box-shadow: 0 0 0 1px #7b9f95;
+}
+.prep-timeline strong {
+  color: var(--teal);
+}
+.prep-tag {
+  display: inline-flex;
+  background: var(--tint);
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--teal);
+  font-weight: 600;
+}
+.prep-copy {
+  white-space: pre-wrap;
+  font-size: 16px;
+  line-height: 1.68;
+  color: #243e40;
+  margin: 10px 0 15px;
+}
+.prep-action,
+.prep-link button,
+.prep-actions button:not(.button) {
+  color: var(--teal);
+  font-size: 14px;
+  padding-inline: 6px;
+  font-weight: 600;
+}
+.prep-link button {
+  max-width: 100%;
+  text-align: left;
+}
+.prep .prep-link button {
+  padding: 6px 12px;
+  background: #edf4f0;
+}
+.prep .prep-link button:hover {
+  background: #daece2;
+}
+.prep-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.prep-actions {
+  gap: 6px;
+}
+.prep-actions .button {
+  padding-inline: 9px;
+}
+.prep-warning {
+  display: block;
+  color: #75430e;
+  background: #fff5df;
+  padding: 10px 12px;
+  margin: 10px 0;
+  border-radius: 6px;
+}
+.prep-source {
+  border: 1px solid #b4c6bc;
+  border-radius: 10px;
+  padding: 10px 16px 14px;
+  margin: 0;
+  min-width: 0;
+  background: var(--soft);
+}
+.prep-source legend {
+  padding: 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--teal);
+}
+.prep-source label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+.prep-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.prep-account {
+  padding: 18px;
+  border-radius: 10px;
+  background: #f5f7f5;
+  border-top: 3px solid #43867e;
+}
+.prep-account + .prep-account {
+  border-color: #bd964c;
+}
+.prep-account strong {
+  font-size: 13px;
+}
+.prep-pair + .ws-inline {
+  margin-top: 14px;
+}
+.prep-authority {
+  font-size: 16px;
+  font-weight: 600;
+}
+.prep-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(290px, 31%);
+  align-items: start;
+  gap: 20px;
+}
+.prep-prompt {
+  padding: 24px;
+  gap: 20px;
+  background: #f8f6ee;
+  border-radius: 9px;
+}
+.prep-block,
+.prep-revision {
+  border-top: 1px solid var(--border);
+  padding: 13px 0 0;
+  margin-top: 6px;
+}
+.prep-block textarea {
+  margin: 0 0 8px;
+  line-height: 1.7;
+}
+.prep-block .prep-authority {
+  font-size: 14px;
+  margin: 8px 0;
+}
+.prep-block time {
+  font-size: 13px;
+  color: var(--muted);
+}
+.prep-revision {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 9px;
+}
+.prep-revision span {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+.prep-revision[aria-pressed="true"] {
+  background: #ecf4ee;
+}
+.prep .ws-card .prep-actions:has(.button) {
+  margin-top: 14px;
+}
+.workspace .prep-viewer {
+  width: min(95vw, 1380px);
+  max-height: 94svh;
+  background: #f7f8f5;
+}
+.prep-viewer > .ws-row {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: white;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.prep-viewer > .ws-row strong {
+  font-size: 14px;
+}
+.prep-split {
+  display: grid;
+  grid-template-columns: minmax(240px, 30%) minmax(0, 1fr);
+  gap: 20px;
+  padding: 20px;
+}
+.prep-split > section:first-child {
+  padding: 12px;
+  max-height: 64svh;
+  overflow: auto;
+}
+.prep-split .ws-scroll {
+  max-height: calc(94svh - 192px);
+}
+.prep-split .ws-reader {
+  align-self: start;
+}
+@container (max-width:800px) {
+  .prep-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .prep-heading h2 {
+    font-size: 25px;
+  }
+  .prep-heading p {
+    font-size: 14px;
+  }
+  .prep-actions {
+    gap: 5px;
+  }
+  .prep .ws-form {
+    gap: 14px;
+  }
+  .workspace .ws-tabs {
+    gap: 0 15px;
+  }
+}
+@container (max-width:540px) {
+  .prep-pair:has(.prep-account) {
+    grid-template-columns: 1fr;
+  }
+  .prep-timeline {
+    padding-left: 14px;
+    margin-left: 5px;
+  }
+  .prep-timeline article::before {
+    left: -23px;
+  }
+  .prep-source {
+    padding: 9px;
+  }
+  .prep .ws-row {
+    gap: 5px;
+  }
+  .prep-heading select {
+    width: 100%;
+    margin-top: 10px;
+  }
+  .prep .ws-heading {
+    gap: 4px;
+  }
+  .prep .prep-heading {
+    gap: 12px;
+  }
+  .prep .ws-form .ws-row {
+    gap: 4px;
+  }
+}
+@media (max-width: 850px) {
+  .workspace .prep-viewer {
+    width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+  .prep-viewer > .ws-row {
+    padding: 10px 14px;
+  }
+  .prep-viewer > .ws-row strong {
+    font-size: 12px;
+  }
+  .prep-split {
+    padding: 10px;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 6px;
+  }
+  .prep-split > section:first-child {
+    max-height: none;
+  }
+  .prep-split .ws-reader {
+    width: 100%;
+  }
+  .prep-split .ws-scroll {
+    max-height: calc(100dvh - 230px);
+  }
+}
